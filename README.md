@@ -1,6 +1,6 @@
 # Library Management System
 
-A Maven WAR project using Java 17, Javax Servlets, MySQL and Apache Tomcat 10.1.
+A Maven WAR project using Java 21, Jakarta Servlets, MySQL and Apache Tomcat 9.
 
 ## Features
 - Add books with title, author, ISBN and copy count
@@ -14,7 +14,7 @@ A Maven WAR project using Java 17, Javax Servlets, MySQL and Apache Tomcat 10.1.
 - JDK 17
 - Apache Maven 3.8+
 - MySQL 8+
-- Apache Tomcat 9 (Java Servlet 4.0)
+- Apache Tomcat 9 (Jakarta Servlet 6.0)
 
 ## 1. Create the database
 Run `database/library_db.sql` in MySQL Workbench or the MySQL command line.
@@ -75,4 +75,9 @@ Adjust tool names to match the names configured in your Jenkins installation.
 ## Notes
 - This is a learning/demo application, not a production-ready system.
 - Add authentication, role-based access, CSRF protection, validation and audit logging before real deployment.
-- This project is configured for Tomcat 9 and uses `javax.servlet` packages with Servlet API 4.0.1.
+- Tomcat 9 uses `jakarta.servlet` packages. Tomcat 9 uses `javax.servlet` and is not compatible with this source without changes.
+
+
+## Runtime compatibility
+
+This project is configured for Java 21 and Apache Tomcat 9. It uses the `javax.servlet` Servlet 4.0 API. Build the WAR with `mvn clean package`; the output is `target/library-management-system.war`.
